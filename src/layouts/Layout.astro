@@ -6,11 +6,14 @@ import Header from '@/components/Header.astro';
 interface Props {
   title?: string;
   description?: string;
+  /** Keep the page out of search results, e.g. the 404 page. */
+  noindex?: boolean;
 }
 
 const {
   title = `${siteMetadata.SITE_NAME} — ${siteMetadata.SITE_TAGLINE}`,
   description = siteMetadata.SITE_DESCRIPTION,
+  noindex = false,
 } = Astro.props;
 
 const ogImage = new URL(siteMetadata.TWITTER_CARD, siteMetadata.SITE_URL).href;
@@ -55,7 +58,10 @@ const canonical = new URL(Astro.url.pathname, siteMetadata.SITE_URL).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={siteMetadata.SITE_AUTHOR} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'}
+    />
     <meta name="color-scheme" content="light dark" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
