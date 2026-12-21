@@ -45,7 +45,7 @@ export const RESUME_DATA: ResumeData = {
       startDate: "2026-08-01",
       end: "Present",
       description:
-        "Plagiarism and AI-detection service for Indonesian students, priced below Turnitin, with paraphrasing and document repair. I build the app and run its Kubernetes cluster, where queued workers return a checked document in minutes.",
+        "Plagiarism and AI-detection service for Indonesian students, priced below Turnitin, with paraphrasing and document repair. I build the app and run the Kubernetes cluster behind its queued checks.",
       tags: ["Next.js", "Bun", "Kubernetes", "Terraform"],
     },
     {
@@ -57,7 +57,7 @@ export const RESUME_DATA: ResumeData = {
       startDate: "2023-06-01",
       end: "Present",
       description:
-        "Creator gifting platform for Indonesian streamers: a viewer's paid gift appears as an on-stream alert within seconds. I work on the API and web app. The platform has passed 10,000 users and 2,500 creators.",
+        "Creator gifting platform for Indonesian streamers, where a viewer's paid gift shows up on stream within seconds. I work on the API and web app. Past 10,000 users and 2,500 creators.",
       tags: ["Next.js", "Postgres", "Realtime", "Payments"],
     },
   ],
@@ -65,7 +65,7 @@ export const RESUME_DATA: ResumeData = {
     {
       title: "Ryu",
       description:
-        "Spending tracker: log a transaction in seconds, set budgets, and see where the money goes. Runs on the web and desktop, built on Almach.",
+        "Spending tracker for logging transactions, setting budgets, and seeing where the money goes. Runs on the web and desktop, built on Rinci UI.",
       url: "https://ryu.rin.ci",
       thumbnail: "https://ryu.rin.ci/og.jpg",
       tags: ["TanStack", "Tauri", "Cloudflare"],
@@ -73,14 +73,15 @@ export const RESUME_DATA: ResumeData = {
     {
       title: "Waktu Sholat",
       description:
-        "Offline Android prayer-times app matching the official Kemenag schedule, with a Qibla compass and five home-screen widgets. Under 300 KB, no ads, no tracking.",
+        "Offline Android prayer-times app matching the Kemenag schedule, with a Qibla compass and five home-screen widgets. Under 300 KB, no ads, no tracking.",
       url: "https://waktu-sholat.rafaar.com",
       thumbnail: "https://waktu-sholat.rafaar.com/og-image.png",
       tags: ["Kotlin", "Android", "Astro"],
     },
     {
       title: "Rinci Link",
-      description: "Short links, custom domains, and click analytics.",
+      description:
+        "Link shortener with custom domains and click analytics. Part of the RINCI suite, alongside Rinci Hub, Rinci Secrets, and Rinci UI.",
       url: "https://link.rin.ci",
       thumbnail: "https://link.rin.ci/og.png?v=2",
       tags: ["Astro", "React"],
@@ -88,7 +89,7 @@ export const RESUME_DATA: ResumeData = {
     {
       title: "Rinci Secrets",
       description:
-        "CLI that pulls secrets from 11 managers, including Infisical, Doppler, Vault, AWS, and 1Password, then runs your command with them in its environment. Nothing is written to disk. Zero dependencies.",
+        "CLI that pulls secrets from 11 managers, including Infisical, Doppler, Vault, and 1Password, and runs your command with them. Nothing touches disk.",
       url: "https://secrets.rin.ci",
       thumbnail: "https://secrets.rin.ci/og/index.png",
       tags: ["TypeScript", "Bun", "CLI"],
@@ -96,23 +97,23 @@ export const RESUME_DATA: ResumeData = {
     {
       title: "Rinci Hub",
       description:
-        "Transactional email API for RINCI apps. One request queues an email, which is sent through SMTP, Zoho, or Resend in a set order, with a dashboard for sends, usage, and logs.",
+        "Transactional email API for RINCI apps. Each request is queued and sent through SMTP, Zoho, or Resend in a set order, with a dashboard for usage and logs.",
       url: "https://in.rin.ci",
       thumbnail: "https://in.rin.ci/og.png",
       tags: ["Bun", "Elysia", "BullMQ"],
     },
     {
-      title: "Almach",
+      title: "Rinci UI",
       description:
-        "Accessible React component library: 30+ components on React Aria and Tailwind v4, with typed form and query layers. The base for my other projects.",
-      url: "https://almach.kita.blue",
-      thumbnail: "https://almach.kita.blue/og.png",
-      tags: ["React Aria", "Tailwind v4", "TanStack"],
+        "Accessible, themeable UI components for React, Solid, Vue, and Svelte, styled with Tailwind CSS. The base for my other projects.",
+      url: "https://ui.rin.ci",
+      thumbnail: "https://ui.rin.ci/og.png",
+      tags: ["React", "Solid", "Vue", "Svelte", "Tailwind CSS"],
     },
     {
       title: "Events Platform",
       description:
-        "Multi-tenant platform for creating, managing, and attending events, including ticketing.",
+        "Multi-tenant platform for creating, managing, and attending events, with ticketing built in.",
       url: "https://events.kita.blue",
       thumbnail: "https://events.kita.blue/og.png",
       tags: ["Next.js"],
@@ -120,27 +121,27 @@ export const RESUME_DATA: ResumeData = {
     {
       title: "NFCC",
       description:
-        "Site for the Nurul Fikri Cybersecurity Community at STT Terpadu Nurul Fikri: offensive security workshops, CTFs, and boot-to-root sessions.",
+        "Site for the Nurul Fikri Cybersecurity Community: offensive security workshops, CTFs, and boot-to-root sessions.",
       url: "https://nfcc.my.id",
       thumbnail: "https://nfcc.my.id/hero.webp",
     },
     {
       title: "Forum GenRe Bogor",
-      description: "Website for Forum GenRe Kabupaten Bogor.",
+      description: "Official website for Forum GenRe Kabupaten Bogor.",
       url: "https://genre.kita.blue",
       thumbnail: "https://genre.kita.blue/og.png",
       hideInPrint: true,
     },
     {
       title: "OSIS SMK Al-Asiyah",
-      description: "Website for the school's student council.",
+      description: "Official website for the student council of SMK Al-Asiyah.",
       url: "https://osis.kita.blue",
       thumbnail: "https://osis.kita.blue/assets/site/thumbnail-osis.png",
       hideInPrint: true,
     },
     {
       title: "MPK SMK Al-Asiyah",
-      description: "Website for the school's student representative council.",
+      description: "Dashboard for the student representative council of SMK Al-Asiyah.",
       url: "https://mpk.kita.blue",
       thumbnail: "https://mpk.kita.blue/assets/thumbnail-mpkj.png",
       hideInPrint: true,
@@ -148,8 +149,14 @@ export const RESUME_DATA: ResumeData = {
   ],
   education: [
     {
+      school: "Sekolah Tinggi Teknologi Terpadu Nurul Fikri",
+      degree: "Bachelor's degree (S1), Informatics Engineering",
+      start: "2024",
+      end: "2028",
+    },
+    {
       school: "SMK Al-Asiyah",
-      degree: "Computer and Network Engineering",
+      degree: "Vocational High School (SMK), Computer and Network Engineering",
       start: "2021",
       end: "2024",
     },

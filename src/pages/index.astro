@@ -92,12 +92,13 @@ const contact = [
 
 // Paper has no links to click, so the printed CV spells out the addresses
 // that matter to a reader and drops the purely social ones.
+const displayUrl = (value: string) => value.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const PRINT_CONTACT = new Set(['GitHub', 'LinkedIn']);
 const printContact = [
   email,
   siteMetadata.SITE_URL,
   ...social.filter((link) => PRINT_CONTACT.has(link.name)).map((link) => link.url),
-].map((value) => value.replace(/^https?:\/\/(www\.)?/, ''));
+].map(displayUrl);
 ---
 
 <Layout>
@@ -185,6 +186,10 @@ const printContact = [
                     >
                       {job.company}
                     </a>
+                    <span class="text-muted-foreground hidden text-sm font-normal print:inline">
+                      {' · '}
+                      {displayUrl(job.url)}
+                    </span>
                   </h3>
                   <span class="text-muted-foreground text-sm tabular-nums">
                     {startYear(job.startDate)} – {job.end ?? 'Present'}
@@ -254,6 +259,7 @@ const printContact = [
               <p class="text-muted-foreground mt-1 text-sm leading-relaxed">
                 {project.description}
               </p>
+              <p class="text-muted-foreground hidden text-xs print:block">{displayUrl(project.url)}</p>
               {project.tags && project.tags.length > 0 && <Tags tags={project.tags} />}
             </a>
           ))
@@ -275,19 +281,21 @@ const printContact = [
 
     <!-- Education -->
     <Section title="Education" id="education">
-      {
-        education.map((item) => (
-          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-            <div>
-              <h3 class="text-[0.95rem] font-semibold">{item.school}</h3>
-              <p class="text-muted-foreground text-sm">{item.degree}</p>
+      <div class="space-y-4 print:space-y-2">
+        {
+          education.map((item) => (
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+              <div>
+                <h3 class="text-[0.95rem] font-semibold">{item.school}</h3>
+                <p class="text-muted-foreground text-sm">{item.degree}</p>
+              </div>
+              <span class="text-muted-foreground text-sm tabular-nums">
+                {item.start} – {item.end}
+              </span>
             </div>
-            <span class="text-muted-foreground text-sm tabular-nums">
-              {item.start} – {item.end}
-            </span>
-          </div>
-        ))
-      }
+          ))
+        }
+      </div>
     </Section>
 
     <!-- Stack -->
