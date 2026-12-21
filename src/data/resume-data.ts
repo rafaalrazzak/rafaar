@@ -163,16 +163,32 @@ export const RESUME_DATA: ResumeData = {
     },
   ],
   stack: [
-    { group: "Languages", items: ["TypeScript", "JavaScript", "Go", "SQL"] },
+    {
+      group: "Languages",
+      items: ["TypeScript", "JavaScript", "Go", "Kotlin", "Rust", "Python", "SQL"],
+    },
     {
       group: "Frontend",
-      items: ["React", "Next.js", "SolidJS", "Astro", "TanStack", "Tailwind CSS"],
+      items: ["React", "Next.js", "SolidJS", "Astro", "TanStack", "React Aria", "Tailwind CSS"],
     },
-    { group: "Backend", items: ["Bun", "Elysia", "Node.js", "Postgres", "Drizzle", "Redis"] },
     {
-      group: "Infrastructure",
-      items: ["Kubernetes", "Terraform", "Docker", "ArgoCD", "Cloudflare"],
+      group: "Backend",
+      items: [
+        "Bun",
+        "Elysia",
+        "Node.js",
+        "Postgres",
+        "Drizzle",
+        "Redis",
+        "BullMQ",
+        "RabbitMQ",
+        "Better Auth",
+      ],
     },
+    { group: "Mobile & Desktop", items: ["Android", "Jetpack Compose", "Tauri"] },
+    { group: "DevOps", items: ["Kubernetes", "Terraform", "Docker", "ArgoCD", "Flux"] },
+    { group: "Cloud", items: ["AWS", "Google Cloud", "Cloudflare", "DigitalOcean", "Upstash"] },
+    { group: "Testing", items: ["Playwright", "Testing Library"] },
     { group: "Design", items: ["Figma", "Adobe CC"] },
   ],
 } as const;
