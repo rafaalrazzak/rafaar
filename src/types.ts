@@ -52,6 +52,8 @@ export interface Project {
 export interface Education {
   school: string;
   degree: string;
+  /** Shown after the degree, e.g. a current GPA. */
+  grade?: string;
   start: string;
   end: string;
 }

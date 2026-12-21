@@ -151,6 +151,7 @@ export const RESUME_DATA: ResumeData = {
     {
       school: "Sekolah Tinggi Teknologi Terpadu Nurul Fikri",
       degree: "Bachelor's degree (S1), Informatics Engineering",
+      grade: "GPA 3.97 / 4.00",
       start: "2024",
       end: "2028",
     },

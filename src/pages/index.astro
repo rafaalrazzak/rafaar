@@ -287,7 +287,10 @@ const printContact = [
             <div class="flex flex-wrap items-baseline justify-between gap-x-4">
               <div>
                 <h3 class="text-[0.95rem] font-semibold">{item.school}</h3>
-                <p class="text-muted-foreground text-sm">{item.degree}</p>
+                <p class="text-muted-foreground text-sm">
+                  {item.degree}
+                  {item.grade && <span class="text-muted-foreground/70 whitespace-nowrap"> · {item.grade}</span>}
+                </p>
               </div>
               <span class="text-muted-foreground text-sm tabular-nums">
                 {item.start} – {item.end}
