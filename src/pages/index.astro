@@ -331,7 +331,7 @@ const printContact = [
                    left edge hinting at the earlier months. -->
               <div
                 data-contribution-scroller
-                class="-mx-1 overflow-x-auto px-1 [scrollbar-width:none] [mask-image:linear-gradient(to_right,transparent,black_2rem)] sm:overflow-visible sm:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+                class="-mx-1 cursor-grab touch-pan-x overflow-x-auto px-1 select-none active:cursor-grabbing sm:cursor-auto [scrollbar-width:none] [mask-image:linear-gradient(to_right,transparent,black_2rem)] sm:overflow-visible sm:[mask-image:none] [&::-webkit-scrollbar]:hidden"
               >
                 <svg
                   data-contribution-grid
@@ -445,10 +445,36 @@ const printContact = [
   const totalEl = document.querySelector<HTMLElement>('[data-contribution-total]');
   const activeEl = document.querySelector<HTMLElement>('[data-contribution-active]');
 
-  // On phones the grid scrolls; open it on the latest week, which is what a
-  // visitor wants to see, rather than on last year's.
+  // On narrow screens the grid scrolls; open it on the latest week, which is
+  // what a visitor wants to see, rather than on last year's. The scrollbar is
+  // hidden, so a mouse can drag the grid sideways as a finger would.
   const scroller = document.querySelector<HTMLElement>('[data-contribution-scroller]');
-  if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+  if (scroller) {
+    const toLatest = () => {
+      scroller.scrollLeft = scroller.scrollWidth;
+    };
+    toLatest();
+    window.addEventListener('load', toLatest, { once: true });
+    new ResizeObserver(toLatest).observe(scroller);
+
+    let dragX: number | null = null;
+    let startLeft = 0;
+    scroller.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || scroller.scrollWidth <= scroller.clientWidth) return;
+      dragX = event.clientX;
+      startLeft = scroller.scrollLeft;
+      scroller.setPointerCapture(event.pointerId);
+    });
+    scroller.addEventListener('pointermove', (event) => {
+      if (dragX === null) return;
+      scroller.scrollLeft = startLeft - (event.clientX - dragX);
+    });
+    const endDrag = () => {
+      dragX = null;
+    };
+    scroller.addEventListener('pointerup', endDrag);
+    scroller.addEventListener('pointercancel', endDrag);
+  }
 
   if (grid && daysGroup && monthsGroup && totalEl && activeEl) {
     const { cell, step, rows, monthLabelHeight, weekdayLabelWidth } = CALENDAR;
