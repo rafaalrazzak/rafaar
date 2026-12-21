@@ -26,6 +26,10 @@ const {
 
 const github = await fetchContributions('rafaalrazzak');
 const githubMonths = github ? monthLabels(github.days) : [];
+const gridWidth = github
+  ? CALENDAR.weekdayLabelWidth + github.weeks * CALENDAR.step - (CALENDAR.step - CALENDAR.cell)
+  : 0;
+const gridHeight = CALENDAR.monthLabelHeight + CALENDAR.rows * CALENDAR.step - (CALENDAR.step - CALENDAR.cell);
 
 // Structured data, built from the same source as the page so the two cannot
 // disagree. Gives search engines the entity behind the site rather than leaving
@@ -321,14 +325,22 @@ const printContact = [
         <Section title="GitHub" id="github" class="print:hidden">
           <div class="space-y-3">
             <div class="relative">
-              <div class="-mx-1 overflow-x-auto px-1">
+              <!-- Wide screens scale the year to the column, so there is nothing to
+                   scroll. Phones keep readable cells and scroll instead, starting
+                   at the latest week, with the scrollbar hidden and a fade on the
+                   left edge hinting at the earlier months. -->
+              <div
+                data-contribution-scroller
+                class="-mx-1 overflow-x-auto px-1 [scrollbar-width:none] [mask-image:linear-gradient(to_right,transparent,black_2rem)] sm:overflow-visible sm:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+              >
                 <svg
                   data-contribution-grid
                   role="img"
                   aria-label={`${github.total.toLocaleString('en-US')} contributions in the last year`}
-                  width={CALENDAR.weekdayLabelWidth + github.weeks * CALENDAR.step - (CALENDAR.step - CALENDAR.cell)}
-                  height={CALENDAR.monthLabelHeight + CALENDAR.rows * CALENDAR.step - (CALENDAR.step - CALENDAR.cell)}
-                  class="text-primary"
+                  width={gridWidth}
+                  height={gridHeight}
+                  viewBox={`0 0 ${gridWidth} ${gridHeight}`}
+                  class="text-primary max-w-none sm:h-auto sm:w-full"
                 >
                   <g
                     fill="currentColor"
@@ -433,6 +445,11 @@ const printContact = [
   const totalEl = document.querySelector<HTMLElement>('[data-contribution-total]');
   const activeEl = document.querySelector<HTMLElement>('[data-contribution-active]');
 
+  // On phones the grid scrolls; open it on the latest week, which is what a
+  // visitor wants to see, rather than on last year's.
+  const scroller = document.querySelector<HTMLElement>('[data-contribution-scroller]');
+  if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+
   if (grid && daysGroup && monthsGroup && totalEl && activeEl) {
     const { cell, step, rows, monthLabelHeight, weekdayLabelWidth } = CALENDAR;
     const NS = 'http://www.w3.org/2000/svg';
@@ -453,8 +470,11 @@ const printContact = [
         totalEl.textContent = data.total.toLocaleString('en-US');
         activeEl.textContent = String(data.activeDays);
 
-        grid.setAttribute('width', String(weekdayLabelWidth + data.weeks * step - (step - cell)));
-        grid.setAttribute('height', String(monthLabelHeight + rows * step - (step - cell)));
+        const width = weekdayLabelWidth + data.weeks * step - (step - cell);
+        const height = monthLabelHeight + rows * step - (step - cell);
+        grid.setAttribute('width', String(width));
+        grid.setAttribute('height', String(height));
+        grid.setAttribute('viewBox', `0 0 ${width} ${height}`);
         grid.setAttribute(
           'aria-label',
           `${data.total.toLocaleString('en-US')} contributions in the last year`,
