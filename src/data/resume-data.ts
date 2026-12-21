@@ -12,7 +12,7 @@ export const RESUME_DATA: ResumeData = {
   elsewhere: [
     {
       name: "Message",
-      url: "https://l.kta.blue/secret",
+      url: "https://l.rin.ci/msg",
       icon: "messages",
       note: "Say something anonymously",
     },
