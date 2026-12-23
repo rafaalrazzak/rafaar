@@ -63,6 +63,14 @@ export const RESUME_DATA: ResumeData = {
   ],
   projects: [
     {
+      title: "Rinci Gate",
+      description:
+        "One window for every VPN on a Windows PC: Cloudflare WARP, WireGuard, Tailscale, and Windows' own. Connect, switch account, and see where traffic leaves. A native app in one file under 1 MB.",
+      url: "https://gate.rin.ci",
+      thumbnail: "https://gate.rin.ci/og.png",
+      tags: ["Rust", "Win32", "Direct2D"],
+    },
+    {
       title: "Ryu",
       description:
         "Spending tracker for logging transactions, setting budgets, and seeing where the money goes. Runs on the web and desktop, built on Rinci UI.",
