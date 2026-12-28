@@ -1,5 +1,6 @@
 export type IconName =
   | "arrow-up-right"
+  | "close"
   | "github"
   | "instagram"
   | "linkedin"
@@ -39,12 +40,28 @@ export interface Work {
   tags?: readonly string[];
 }
 
+/** A screenshot in a project's detail dialog. */
+export interface Shot {
+  /** Path under /public. */
+  src: string;
+  /** Intrinsic size, so the dialog holds the space before the image loads. */
+  width: number;
+  height: number;
+  caption: string;
+}
+
 export interface Project {
   title: string;
   description: string;
   url: string;
   thumbnail?: string;
   tags?: readonly string[];
+  /** What it is and where it runs, under the title of the detail dialog. */
+  kind?: string;
+  /** The longer account. Its presence is what gives the card a detail dialog;
+   *  without it the card links straight to the project. */
+  story?: string;
+  shots?: readonly Shot[];
   /** Left off the printed CV to keep it to two pages. */
   hideInPrint?: boolean;
 }

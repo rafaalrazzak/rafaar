@@ -40,7 +40,7 @@ Cloudflare Pages dashboard settings:
 
 ```text
 src/
-  components/   Header, Section, Tags, Icon, ThemeToggle, NowPlaying
+  components/   Header, Section, Tags, Icon, ThemeToggle, NowPlaying, ProjectDialog
   data/         resume-data.ts, social-media.ts, site-metadata.ts
   layouts/      Layout.astro
   pages/        index.astro
@@ -58,6 +58,10 @@ produces an A4 resume.
 All content lives in `src/data/resume-data.ts` — intro, work, projects,
 education, stack and external links. Site-wide meta is in
 `src/data/site-metadata.ts`.
+
+A project with a `story` opens a detail dialog from its card, showing its `kind`,
+the story, and its `shots`: screenshots kept in `public/portfolio`, each with a
+caption. A project without a `story` links straight to its site.
 
 ## GitHub activity
 

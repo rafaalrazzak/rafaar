@@ -5,8 +5,10 @@ import Icon from '@/components/Icon.astro';
 import NowPlaying from '@/components/NowPlaying.astro';
 import Tags from '@/components/Tags.astro';
 import Avatar from '@/components/Avatar.astro';
+import ProjectDialog from '@/components/ProjectDialog.astro';
 import { RESUME_DATA } from '@/data/resume-data';
 import { durationSince, startYear } from '@/lib/duration';
+import { displayUrl } from '@/lib/url';
 import { CALENDAR, LEVEL_OPACITY, WEEKDAY_LABELS, describeDay, fetchContributions, monthLabels } from '@/lib/github';
 import siteMetadata from '@/data/site-metadata';
 
@@ -89,6 +91,10 @@ const schema = {
 // Projects beyond this count sit behind "Show all"; the printed CV lists them.
 const FEATURED = 6;
 
+// A project with a story opens a detail dialog; the card and the dialog find
+// each other through this id.
+const dialogId = (title: string) => `project-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
 const contact = [
   { name: 'Email', url: `mailto:${email}`, icon: 'mail' as const },
   ...social,
@@ -96,7 +102,6 @@ const contact = [
 
 // Paper has no links to click, so the printed CV spells out the addresses
 // that matter to a reader and drops the purely social ones.
-const displayUrl = (value: string) => value.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const PRINT_CONTACT = new Set(['GitHub', 'LinkedIn']);
 const printContact = [
   email,
@@ -232,6 +237,7 @@ const printContact = [
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
+              data-project-dialog={project.story ? dialogId(project.title) : undefined}
               data-extra={i >= FEATURED ? '' : undefined}
               class:list={[
                 'group',
@@ -255,10 +261,12 @@ const printContact = [
               )}
               <h3 class="group-hover:text-primary inline-flex items-center gap-1 text-[0.95rem] font-semibold">
                 {project.title}
-                <Icon
-                  name="arrow-up-right"
-                  class="size-3.5 opacity-0 transition-opacity group-hover:opacity-70"
-                />
+                {!project.story && (
+                  <Icon
+                    name="arrow-up-right"
+                    class="size-3.5 opacity-0 transition-opacity group-hover:opacity-70"
+                  />
+                )}
               </h3>
               <p class="text-muted-foreground mt-1 text-sm leading-relaxed">
                 {project.description}
@@ -425,6 +433,12 @@ const printContact = [
       </ul>
     </Section>
   </div>
+  <!-- Outside the sections: a reveal that has not run yet must not hide them. -->
+  {
+    projects
+      .filter((project) => project.story)
+      .map((project) => <ProjectDialog id={dialogId(project.title)} project={project} />)
+  }
   <script
     type="application/ld+json"
     is:inline
@@ -623,6 +637,35 @@ const printContact = [
         button.textContent = 'Failed';
       }
       setTimeout(() => (button.textContent = 'Copy'), 1600);
+    });
+  }
+
+  // Project details. Each card stays a real link to the project, so it works
+  // without JS and a modified click still opens the site in a new tab; a plain
+  // click opens the dialog instead.
+  for (const card of document.querySelectorAll<HTMLAnchorElement>('[data-project-dialog]')) {
+    const dialog = document.getElementById(card.dataset.projectDialog ?? '');
+    if (!(dialog instanceof HTMLDialogElement)) continue;
+
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+
+    // A click on the backdrop lands on the dialog element itself, outside its
+    // box. The scrollbar also reports the dialog as target, but from inside.
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      const inside =
+        event.clientX >= box.left &&
+        event.clientX <= box.right &&
+        event.clientY >= box.top &&
+        event.clientY <= box.bottom;
+      if (!inside) dialog.close();
     });
   }
 
