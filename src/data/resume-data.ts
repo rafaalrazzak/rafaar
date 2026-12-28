@@ -89,10 +89,10 @@ export const RESUME_DATA: ResumeData = {
     {
       title: "Ryu",
       description:
-        "Spending tracker for logging transactions, setting budgets, and seeing where the money goes. Runs on the web and desktop, built on Rinci UI.",
+        "Spending tracker for logging transactions, setting budgets, and seeing where the money goes. Runs on the web, iPhone, and Android, built on Rinci UI.",
       url: "https://ryu.rin.ci",
       thumbnail: "https://ryu.rin.ci/og.jpg",
-      tags: ["TanStack", "Tauri", "Cloudflare"],
+      tags: ["TanStack", "Expo", "Cloudflare"],
       kind: "Spending tracker · Web, iPhone, Android",
       story:
         "A ledger meant to stay quiet. Type an amount and Ryu suggests the category; budgets run monthly, yearly, or per category; a bill splits equally, by percentage, or by amount. Paid plans add receipt scanning, a month-end forecast, and QRIS payments for shops.",
@@ -148,7 +148,7 @@ export const RESUME_DATA: ResumeData = {
     {
       title: "Rinci Hub",
       description:
-        "Transactional email API for RINCI apps. Each request is queued and sent through SMTP, Zoho, or Resend in a set order, with a dashboard for usage and logs.",
+        "Self-hostable, multi-tenant API for sending email, calling AI models, and running workflows through one key. Jobs are queued and tried on each provider in priority order, with a dashboard for usage and logs.",
       url: "https://in.rin.ci",
       thumbnail: "https://in.rin.ci/og.png",
       tags: ["Bun", "Elysia", "BullMQ"],
