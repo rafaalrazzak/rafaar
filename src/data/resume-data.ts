@@ -1,7 +1,7 @@
 import type { ResumeData, Shot } from "@/types";
 import { socialMedia } from "./social-media";
 
-/** A screenshot from /public/portfolio. Every one is 16:10; most are 1600x1000. */
+/** A desktop screenshot from /public/portfolio. Every one is 16:10; most are 1600x1000. */
 const shot = (name: string, caption: string, width = 1600, height = 1000): Shot => ({
   src: `/portfolio/${name}.webp`,
   width,
@@ -9,9 +9,10 @@ const shot = (name: string, caption: string, width = 1600, height = 1000): Shot 
   caption,
 });
 
-/** Phone screens side by side, with their bezels, on a transparent ground. */
-const phones = (name: string, caption: string): Shot => ({
-  ...shot(name, caption),
+/** Phone screens side by side, with their bezels, on a transparent ground: a
+ *  strip 868px high and as wide as its devices. */
+const phones = (name: string, caption: string, width: number): Shot => ({
+  ...shot(name, caption, width, 868),
   frame: "phones",
 });
 
@@ -112,7 +113,7 @@ export const RESUME_DATA: ResumeData = {
         shot("ryu-2", "Insights: spending pace against last month, and the split by category"),
         shot("ryu-3", "The ledger, with a shared dinner bill split item by item"),
         shot("ryu-4", "Budgets as envelopes, with one close to its limit"),
-        phones("ryu-5", "The web app at phone width"),
+        phones("ryu-5", "The web app at phone width", 870),
       ],
     },
     {
@@ -144,7 +145,7 @@ export const RESUME_DATA: ResumeData = {
       story:
         "Prayer times are calculated on the phone with the Kemenag method, including the rounding and safety minutes the official schedule uses, and tested to match it to the minute. About 490 Indonesian cities and more than 3,000 world cities are stored on the device, so it works without internet. No ads, no account, no tracking.",
       shots: [
-        phones("waktu-1", "Today's schedule in light and dark, and the Qibla compass"),
+        phones("waktu-1", "Today's schedule in light and dark, and the Qibla compass", 1291),
         shot("waktu-2", "Two of the five home-screen widgets", 720, 450),
       ],
     },
@@ -164,7 +165,7 @@ export const RESUME_DATA: ResumeData = {
         shot("link-2", "Every link with its destination, tags, and click count"),
         shot("link-3", "Clicks by country, operating system, and referrer"),
         shot("link-4", "One link's own page: its clicks over 30 days, by country and device"),
-        phones("link-5", "The overview, one link's analytics, and the links list on a phone"),
+        phones("link-5", "The overview, one link's analytics, and the links list on a phone", 1327),
       ],
     },
     {
@@ -200,7 +201,7 @@ export const RESUME_DATA: ResumeData = {
         shot("hub-2", "Email events, each with its status and provider"),
         shot("hub-3", "A template with its variables and the rendered preview"),
         shot("hub-4", "A workflow run step by step, with each step's output"),
-        phones("hub-5", "Workflows, and one email's delivery history, on a phone"),
+        phones("hub-5", "Workflows, and one email's delivery history, on a phone", 870),
       ],
     },
     {
