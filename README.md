@@ -63,9 +63,11 @@ A project with a `story` opens a detail dialog from its card, showing its `kind`
 the story, and its `shots`: screenshots kept in `public/portfolio`, each with a
 caption. A project without a `story` links straight to its site.
 
-The first six projects are cards with a cover (`thumbnail`, an 800x500 image);
-the rest follow as rows. The printed CV drops the covers and lists each
-project's full description, address and stack instead.
+The first six projects are cards whose cover (`thumbnail`) is the project's
+share image, kept locally at 800x420; the rest follow as rows with a small
+screenshot. A card shows the project's `tagline`, one short sentence that adds
+to the cover instead of repeating it. The printed CV drops the covers and lists
+each project's full `description`, address and stack instead.
 
 ## GitHub activity
 

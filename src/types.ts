@@ -1,5 +1,6 @@
 export type IconName =
   | "arrow-up-right"
+  | "chevron-right"
   | "close"
   | "github"
   | "instagram"
@@ -52,9 +53,12 @@ export interface Shot {
 
 export interface Project {
   title: string;
+  /** The full account, as the printed CV lists it. */
   description: string;
+  /** One short sentence for the card. Without it the card shows the description. */
+  tagline?: string;
   url: string;
-  /** The card's cover, 16:10. */
+  /** The cover: a 1200x630 share image for a card, a 16:10 screenshot for a row. */
   thumbnail?: string;
   tags?: readonly string[];
   /** What it is and where it runs, shown with the title. */

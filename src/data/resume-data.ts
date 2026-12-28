@@ -74,6 +74,7 @@ export const RESUME_DATA: ResumeData = {
       title: "Rinci Gate",
       description:
         "One window for every VPN on a Windows PC: Cloudflare WARP, WireGuard, Tailscale, and Windows' own. Connect, switch account, and see where traffic leaves. A native app in one file under 1 MB.",
+      tagline: "Drives WARP, WireGuard, Tailscale, and Windows VPNs from one file under 1 MB.",
       url: "https://gate.rin.ci",
       thumbnail: "/portfolio/gate-cover.webp",
       tags: ["Rust", "Win32", "Direct2D"],
@@ -101,6 +102,7 @@ export const RESUME_DATA: ResumeData = {
       title: "Ryu",
       description:
         "Spending tracker for logging transactions, setting budgets, and seeing where the money goes. Runs on the web, iPhone, and Android, built on Rinci UI.",
+      tagline: "Transactions, budgets, and split bills on the web, iPhone, and Android.",
       url: "https://ryu.rin.ci",
       thumbnail: "/portfolio/ryu-cover.webp",
       tags: ["TanStack", "Expo", "Cloudflare"],
@@ -119,6 +121,7 @@ export const RESUME_DATA: ResumeData = {
       title: "Waktu Sholat",
       description:
         "Offline Android prayer-times app matching the Kemenag schedule, with a Qibla compass and five home-screen widgets. Under 300 KB, no ads, no tracking.",
+      tagline: "Offline prayer times for Android that match the Kemenag schedule.",
       url: "https://waktu-sholat.rafaar.com",
       thumbnail: "/portfolio/waktu-cover.webp",
       tags: ["Kotlin", "Android", "Astro"],
@@ -134,6 +137,7 @@ export const RESUME_DATA: ResumeData = {
       title: "Rinci Link",
       description:
         "Link shortener with custom domains and click analytics. Part of the RINCI suite, alongside Rinci Hub, Rinci Secrets, and Rinci UI.",
+      tagline: "For teams, with tags, QR codes, and clicks by country, device, and referrer.",
       url: "https://link.rin.ci",
       thumbnail: "/portfolio/link-cover.webp",
       tags: ["Astro", "React"],
@@ -152,6 +156,7 @@ export const RESUME_DATA: ResumeData = {
       title: "Rinci Secrets",
       description:
         "CLI that pulls secrets from 11 managers, including Infisical, Doppler, Vault, and 1Password, and runs your command with them. Nothing touches disk.",
+      tagline: "Pulls from 11 managers and runs your command. Nothing touches disk.",
       url: "https://secrets.rin.ci",
       thumbnail: "/portfolio/secrets-cover.webp",
       tags: ["TypeScript", "Bun", "CLI"],
@@ -168,6 +173,7 @@ export const RESUME_DATA: ResumeData = {
       title: "Rinci Hub",
       description:
         "Self-hostable, multi-tenant API for sending email, calling AI models, and running workflows through one key. Jobs are queued and tried on each provider in priority order, with a dashboard for usage and logs.",
+      tagline: "One API key for email, AI models, and workflows, metered per tenant.",
       url: "https://in.rin.ci",
       thumbnail: "/portfolio/hub-cover.webp",
       tags: ["Bun", "Elysia", "BullMQ"],
@@ -186,6 +192,7 @@ export const RESUME_DATA: ResumeData = {
       title: "Rinci UI",
       description:
         "Accessible, themeable UI components for React, Solid, Vue, and Svelte, styled with Tailwind CSS. The base for my other projects.",
+      tagline: "Accessible components with one theme for React, Solid, Vue, and Svelte.",
       url: "https://ui.rin.ci",
       thumbnail: "/portfolio/ui-cover.webp",
       tags: ["React", "Solid", "Vue", "Svelte", "Tailwind CSS"],
@@ -203,6 +210,7 @@ export const RESUME_DATA: ResumeData = {
       title: "NFCC",
       description:
         "Site for the Nurul Fikri Cybersecurity Community: offensive security workshops, CTFs, and boot-to-root sessions.",
+      tagline: "Site of a campus cybersecurity community: workshops, CTFs, and write-ups.",
       url: "https://nfcc.my.id",
       thumbnail: "/portfolio/nfcc-cover.webp",
       kind: "Community site",
@@ -217,6 +225,7 @@ export const RESUME_DATA: ResumeData = {
     {
       title: "Forum GenRe Bogor",
       description: "Official website for Forum GenRe Kabupaten Bogor.",
+      tagline: "Official site of a youth forum in Bogor, with its programs and events.",
       url: "https://genre.kita.blue",
       thumbnail: "/portfolio/genre-cover.webp",
       hideInPrint: true,
@@ -232,6 +241,7 @@ export const RESUME_DATA: ResumeData = {
     {
       title: "OSIS SMK Al-Asiyah",
       description: "Official website for the student council of SMK Al-Asiyah.",
+      tagline: "Student council site with suggestions, voting, and a school radio page.",
       url: "https://osis.kita.blue",
       thumbnail: "/portfolio/osis-cover.webp",
       hideInPrint: true,
@@ -246,6 +256,7 @@ export const RESUME_DATA: ResumeData = {
     {
       title: "MPK SMK Al-Asiyah",
       description: "Dashboard for the student representative council of SMK Al-Asiyah.",
+      tagline: "Dashboard for a school's student representative council.",
       url: "https://mpk.kita.blue",
       thumbnail: "https://mpk.kita.blue/assets/thumbnail-mpkj.png",
       hideInPrint: true,
