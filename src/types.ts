@@ -54,9 +54,10 @@ export interface Project {
   title: string;
   description: string;
   url: string;
+  /** The card's cover, 16:10. */
   thumbnail?: string;
   tags?: readonly string[];
-  /** What it is and where it runs, under the title of the detail dialog. */
+  /** What it is and where it runs, shown with the title. */
   kind?: string;
   /** The longer account. Its presence is what gives the card a detail dialog;
    *  without it the card links straight to the project. */

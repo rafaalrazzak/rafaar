@@ -110,19 +110,6 @@
   transform: none;
 }
 
-/* Cards that appear after "Show all". */
-.enter {
-  animation: enter 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 50ms);
-}
-
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
 /* Project detail dialog: fades up on open and back down on close. Browsers
    without @starting-style or allow-discrete simply show and hide it. */
 .project-dialog {

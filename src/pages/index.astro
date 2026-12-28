@@ -5,9 +5,11 @@ import Icon from '@/components/Icon.astro';
 import NowPlaying from '@/components/NowPlaying.astro';
 import Tags from '@/components/Tags.astro';
 import Avatar from '@/components/Avatar.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
 import ProjectDialog from '@/components/ProjectDialog.astro';
 import { RESUME_DATA } from '@/data/resume-data';
 import { durationSince, startYear } from '@/lib/duration';
+import { dialogId } from '@/lib/project';
 import { displayUrl } from '@/lib/url';
 import { CALENDAR, LEVEL_OPACITY, WEEKDAY_LABELS, describeDay, fetchContributions, monthLabels } from '@/lib/github';
 import siteMetadata from '@/data/site-metadata';
@@ -88,12 +90,10 @@ const schema = {
   ],
 };
 
-// Projects beyond this count sit behind "Show all"; the printed CV lists them.
+// The first projects get a card with a cover; the rest follow as rows.
 const FEATURED = 6;
-
-// A project with a story opens a detail dialog; the card and the dialog find
-// each other through this id.
-const dialogId = (title: string) => `project-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+const featuredProjects = projects.slice(0, FEATURED);
+const moreProjects = projects.slice(FEATURED);
 
 const contact = [
   { name: 'Email', url: `mailto:${email}`, icon: 'mail' as const },
@@ -230,63 +230,21 @@ const printContact = [
 
     <!-- Projects -->
     <Section title="Projects" id="projects">
-      <div class="grid gap-x-5 gap-y-9 sm:grid-cols-2 print:grid-cols-2 print:gap-y-4" data-stagger>
-        {
-          projects.map((project, i) => (
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-project-dialog={project.story ? dialogId(project.title) : undefined}
-              data-extra={i >= FEATURED ? '' : undefined}
-              class:list={[
-                'group',
-                i >= FEATURED ? 'hidden' : 'block',
-                i >= FEATURED && !project.hideInPrint && 'print:block',
-                project.hideInPrint && 'print:hidden',
-              ]}
-            >
-              {project.thumbnail && (
-                <div class="bg-muted border-border/80 mb-3 aspect-[1200/630] overflow-hidden rounded-xl border print:hidden">
-                  <img
-                    src={project.thumbnail}
-                    alt=""
-                    width="1200"
-                    height="630"
-                    loading="lazy"
-                    decoding="async"
-                    class="size-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.03]"
-                  />
-                </div>
-              )}
-              <h3 class="group-hover:text-primary inline-flex items-center gap-1 text-[0.95rem] font-semibold">
-                {project.title}
-                {!project.story && (
-                  <Icon
-                    name="arrow-up-right"
-                    class="size-3.5 opacity-0 transition-opacity group-hover:opacity-70"
-                  />
-                )}
-              </h3>
-              <p class="text-muted-foreground mt-1 text-sm leading-relaxed">
-                {project.description}
-              </p>
-              <p class="text-muted-foreground hidden text-xs print:block">{displayUrl(project.url)}</p>
-              {project.tags && project.tags.length > 0 && <Tags tags={project.tags} />}
-            </a>
-          ))
-        }
+      <div class="grid gap-x-5 gap-y-8 sm:grid-cols-2 print:grid-cols-2 print:gap-y-4" data-stagger>
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
       </div>
       {
-        projects.length > FEATURED && (
-          <button
-            type="button"
-            data-show-more
-            aria-expanded="false"
-            class="border-border/80 text-muted-foreground hover:text-foreground hover:bg-muted mt-8 inline-flex h-9 items-center rounded-lg border px-3.5 text-sm font-medium transition-colors print:hidden"
-          >
-            Show all {projects.length} projects
-          </button>
+        moreProjects.length > 0 && (
+          <>
+            <p class="text-muted-foreground mt-10 mb-1 text-sm font-medium print:hidden">More projects</p>
+            <!-- On paper the rows continue the grid above, two to a line. -->
+            <div
+              class="-mx-3 print:mx-0 print:mt-4 print:grid print:grid-cols-2 print:gap-x-5 print:gap-y-4"
+              data-stagger
+            >
+              {moreProjects.map((project) => <ProjectCard project={project} compact />)}
+            </div>
+          </>
         )
       }
     </Section>
@@ -610,7 +568,7 @@ const printContact = [
 
 <script>
   // Small, progressive interactions. Without JS the page is complete: every
-  // section is visible and all projects stay reachable through print.
+  // section and every project is visible.
 
   // Local time in Bogor next to the location.
   const clock = document.querySelector<HTMLElement>('[data-local-time]');
@@ -666,28 +624,6 @@ const printContact = [
         event.clientY >= box.top &&
         event.clientY <= box.bottom;
       if (!inside) dialog.close();
-    });
-  }
-
-  // Reveal the rest of the projects.
-  const more = document.querySelector<HTMLButtonElement>('[data-show-more]');
-  if (more) {
-    const label = more.textContent?.trim() ?? '';
-    more.addEventListener('click', () => {
-      const open = more.getAttribute('aria-expanded') !== 'true';
-      document.querySelectorAll<HTMLElement>('[data-extra]').forEach((card, i) => {
-        card.classList.toggle('hidden', !open);
-        card.classList.toggle('block', open);
-        if (open) {
-          card.style.setProperty('--i', String(i));
-          card.classList.remove('enter');
-          void card.offsetWidth;
-          card.classList.add('enter');
-        }
-      });
-      more.setAttribute('aria-expanded', String(open));
-      more.textContent = open ? 'Show fewer' : label;
-      if (!open) document.getElementById('projects')?.scrollIntoView({ block: 'start' });
     });
   }
 

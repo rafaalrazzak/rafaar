@@ -40,7 +40,7 @@ Cloudflare Pages dashboard settings:
 
 ```text
 src/
-  components/   Header, Section, Tags, Icon, ThemeToggle, NowPlaying, ProjectDialog
+  components/   Header, Section, Tags, Icon, ThemeToggle, NowPlaying, ProjectCard, ProjectDialog
   data/         resume-data.ts, social-media.ts, site-metadata.ts
   layouts/      Layout.astro
   pages/        index.astro
@@ -62,6 +62,10 @@ education, stack and external links. Site-wide meta is in
 A project with a `story` opens a detail dialog from its card, showing its `kind`,
 the story, and its `shots`: screenshots kept in `public/portfolio`, each with a
 caption. A project without a `story` links straight to its site.
+
+The first six projects are cards with a cover (`thumbnail`, an 800x500 image);
+the rest follow as rows. The printed CV drops the covers and lists each
+project's full description, address and stack instead.
 
 ## GitHub activity
 

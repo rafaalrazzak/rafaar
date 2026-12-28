@@ -75,7 +75,7 @@ export const RESUME_DATA: ResumeData = {
       description:
         "One window for every VPN on a Windows PC: Cloudflare WARP, WireGuard, Tailscale, and Windows' own. Connect, switch account, and see where traffic leaves. A native app in one file under 1 MB.",
       url: "https://gate.rin.ci",
-      thumbnail: "https://gate.rin.ci/og.png",
+      thumbnail: "/portfolio/gate-cover.webp",
       tags: ["Rust", "Win32", "Direct2D"],
       kind: "VPN switcher · Windows app",
       story:
@@ -102,7 +102,7 @@ export const RESUME_DATA: ResumeData = {
       description:
         "Spending tracker for logging transactions, setting budgets, and seeing where the money goes. Runs on the web, iPhone, and Android, built on Rinci UI.",
       url: "https://ryu.rin.ci",
-      thumbnail: "https://ryu.rin.ci/og.jpg",
+      thumbnail: "/portfolio/ryu-cover.webp",
       tags: ["TanStack", "Expo", "Cloudflare"],
       kind: "Spending tracker · Web, iPhone, Android",
       story:
@@ -120,7 +120,7 @@ export const RESUME_DATA: ResumeData = {
       description:
         "Offline Android prayer-times app matching the Kemenag schedule, with a Qibla compass and five home-screen widgets. Under 300 KB, no ads, no tracking.",
       url: "https://waktu-sholat.rafaar.com",
-      thumbnail: "https://waktu-sholat.rafaar.com/og-image.png",
+      thumbnail: "/portfolio/waktu-cover.webp",
       tags: ["Kotlin", "Android", "Astro"],
       kind: "Prayer times · Android app",
       story:
@@ -135,7 +135,7 @@ export const RESUME_DATA: ResumeData = {
       description:
         "Link shortener with custom domains and click analytics. Part of the RINCI suite, alongside Rinci Hub, Rinci Secrets, and Rinci UI.",
       url: "https://link.rin.ci",
-      thumbnail: "https://link.rin.ci/og.png?v=2",
+      thumbnail: "/portfolio/link-cover.webp",
       tags: ["Astro", "React"],
       kind: "Link shortener · Web app",
       story:
@@ -153,7 +153,7 @@ export const RESUME_DATA: ResumeData = {
       description:
         "CLI that pulls secrets from 11 managers, including Infisical, Doppler, Vault, and 1Password, and runs your command with them. Nothing touches disk.",
       url: "https://secrets.rin.ci",
-      thumbnail: "https://secrets.rin.ci/og/index.png",
+      thumbnail: "/portfolio/secrets-cover.webp",
       tags: ["TypeScript", "Bun", "CLI"],
       kind: "Secrets CLI · npm package",
       story:
@@ -169,7 +169,7 @@ export const RESUME_DATA: ResumeData = {
       description:
         "Self-hostable, multi-tenant API for sending email, calling AI models, and running workflows through one key. Jobs are queued and tried on each provider in priority order, with a dashboard for usage and logs.",
       url: "https://in.rin.ci",
-      thumbnail: "https://in.rin.ci/og.png",
+      thumbnail: "/portfolio/hub-cover.webp",
       tags: ["Bun", "Elysia", "BullMQ"],
       kind: "Email, AI and workflow API · Self-hostable",
       story:
@@ -187,7 +187,7 @@ export const RESUME_DATA: ResumeData = {
       description:
         "Accessible, themeable UI components for React, Solid, Vue, and Svelte, styled with Tailwind CSS. The base for my other projects.",
       url: "https://ui.rin.ci",
-      thumbnail: "https://ui.rin.ci/og.png",
+      thumbnail: "/portfolio/ui-cover.webp",
       tags: ["React", "Solid", "Vue", "Svelte", "Tailwind CSS"],
       kind: "Component library · React, Solid, Vue, Svelte",
       story:
@@ -204,7 +204,7 @@ export const RESUME_DATA: ResumeData = {
       description:
         "Site for the Nurul Fikri Cybersecurity Community: offensive security workshops, CTFs, and boot-to-root sessions.",
       url: "https://nfcc.my.id",
-      thumbnail: "https://nfcc.my.id/hero.webp",
+      thumbnail: "/portfolio/nfcc-cover.webp",
       kind: "Community site",
       story:
         "Home of the cybersecurity community at STT Terpadu Nurul Fikri: what it teaches, how to join, a gallery of past sessions, and a blog of write-ups from its workshops and CTFs.",
@@ -218,7 +218,7 @@ export const RESUME_DATA: ResumeData = {
       title: "Forum GenRe Bogor",
       description: "Official website for Forum GenRe Kabupaten Bogor.",
       url: "https://genre.kita.blue",
-      thumbnail: "https://genre.kita.blue/og.png",
+      thumbnail: "/portfolio/genre-cover.webp",
       hideInPrint: true,
       kind: "Organisation site",
       story:
@@ -233,7 +233,7 @@ export const RESUME_DATA: ResumeData = {
       title: "OSIS SMK Al-Asiyah",
       description: "Official website for the student council of SMK Al-Asiyah.",
       url: "https://osis.kita.blue",
-      thumbnail: "https://osis.kita.blue/assets/site/thumbnail-osis.png",
+      thumbnail: "/portfolio/osis-cover.webp",
       hideInPrint: true,
       kind: "School site",
       story:
@@ -249,6 +249,7 @@ export const RESUME_DATA: ResumeData = {
       url: "https://mpk.kita.blue",
       thumbnail: "https://mpk.kita.blue/assets/thumbnail-mpkj.png",
       hideInPrint: true,
+      kind: "School dashboard",
     },
   ],
   education: [
