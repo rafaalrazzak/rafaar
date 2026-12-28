@@ -1,0 +1,118 @@
+---
+import Icon from '@/components/Icon.astro';
+import Tags from '@/components/Tags.astro';
+import { dialogId } from '@/lib/project';
+import { displayUrl } from '@/lib/url';
+import type { Project } from '@/types';
+
+interface Props {
+  project: Project;
+  /** A single row with a small cover, for the projects after the featured ones. */
+  compact?: boolean;
+}
+
+const { project, compact = false } = Astro.props;
+const hasDetails = Boolean(project.story);
+---
+
+<!-- On screen the card is brief: the cover, what the project is, one short
+     sentence. The cover is the project's share image, which reads at this
+     size; the screenshots of the app wait in the dialog, where they are large
+     enough to. The printed CV has no dialog to open, so there the same markup
+     drops the cover and shows the full description, the address and the stack. -->
+<a
+  href={project.url}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-project-dialog={hasDetails ? dialogId(project.title) : undefined}
+  class:list={[
+    'group break-inside-avoid',
+    compact
+      ? 'hover:bg-muted/70 flex items-center gap-4 rounded-2xl p-3 transition-colors duration-200 print:rounded-none print:p-0'
+      : 'block',
+    compact && !project.hideInPrint && 'print:block',
+    project.hideInPrint && 'print:hidden',
+  ]}
+>
+  {
+    project.thumbnail && (
+      <div
+        class:list={[
+          'bg-muted border-border/80 relative aspect-[1200/630] shrink-0 overflow-hidden border print:hidden',
+          // A row's cover is too small to read on a phone, and without it the
+          // text has room to stay on two lines.
+          compact ? 'w-[4.8rem] rounded-lg max-sm:hidden' : 'mb-3 rounded-xl',
+        ]}
+      >
+        <img
+          src={project.thumbnail}
+          alt=""
+          width="800"
+          height="420"
+          loading="lazy"
+          decoding="async"
+          class="size-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.03]"
+        />
+        {hasDetails && !compact && (
+          <span
+            aria-hidden="true"
+            class="bg-background/90 border-border/80 text-foreground absolute right-2 bottom-2 rounded-full border px-2.5 py-1 text-xs font-medium opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+          >
+            Details
+          </span>
+        )}
+      </div>
+    )
+  }
+  <div class="min-w-0 flex-1">
+    <div class:list={[compact && 'flex flex-wrap items-baseline gap-x-2']}>
+      <h3 class="group-hover:text-primary inline-flex items-center gap-1 text-[0.95rem] font-semibold">
+        {project.title}
+        {!hasDetails && !compact && (
+          <Icon
+            name="arrow-up-right"
+            class="size-3.5 opacity-0 transition-opacity group-hover:opacity-70"
+          />
+        )}
+      </h3>
+      {project.kind && <p class="text-muted-foreground/80 truncate text-xs print:hidden">{project.kind}</p>}
+    </div>
+    {
+      project.tagline && (
+        <p
+          class:list={[
+            'text-muted-foreground text-sm leading-relaxed print:hidden',
+            !compact && 'mt-1.5 line-clamp-2',
+          ]}
+        >
+          {project.tagline}
+        </p>
+      )
+    }
+    <p
+      class:list={[
+        'text-muted-foreground text-sm leading-relaxed print:mt-1 print:block print:line-clamp-none',
+        project.tagline ? 'hidden' : 'line-clamp-2',
+        !project.tagline && !compact && 'mt-1.5',
+      ]}
+    >
+      {project.description}
+    </p>
+    <p class="text-muted-foreground hidden text-xs print:block">{displayUrl(project.url)}</p>
+    {
+      project.tags && project.tags.length > 0 && (
+        <div class="hidden print:block">
+          <Tags tags={project.tags} />
+        </div>
+      )
+    }
+  </div>
+  {
+    compact && (
+      <Icon
+        name={hasDetails ? 'chevron-right' : 'arrow-up-right'}
+        class="text-muted-foreground/60 group-hover:text-foreground size-4 shrink-0 transition-colors print:hidden"
+      />
+    )
+  }
+</a>

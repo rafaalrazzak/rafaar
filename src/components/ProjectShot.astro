@@ -1,0 +1,32 @@
+---
+import type { Shot } from '@/types';
+
+interface Props {
+  shot: Shot;
+}
+
+const { shot } = Astro.props;
+const phones = shot.frame === 'phones';
+---
+
+<!-- One screenshot on its stage, with its caption. Every stage is 16:10 and
+     has the same backdrop, so a dialog reads as one set whatever the apps look
+     like: a desktop screenshot floats on it as a window, and phones, which
+     come with their bezels on a transparent ground, stand on it directly. -->
+<figure>
+  <div class="project-stage border-border/80 relative aspect-[16/10] overflow-hidden rounded-xl border">
+    <img
+      src={shot.src}
+      alt=""
+      width={shot.width}
+      height={shot.height}
+      loading="lazy"
+      decoding="async"
+      class:list={[
+        'absolute inset-0 m-auto',
+        phones ? 'size-full object-contain' : 'project-window h-auto w-[89%]',
+      ]}
+    />
+  </div>
+  <figcaption class="text-muted-foreground mt-2.5 text-sm">{shot.caption}</figcaption>
+</figure>

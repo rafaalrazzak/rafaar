@@ -40,6 +40,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps the scrollbar's width reserved, so the page does not jump when an
+       open project dialog stops it scrolling. */
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -107,16 +110,80 @@
   transform: none;
 }
 
-/* Cards that appear after "Show all". */
-.enter {
-  animation: enter 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 50ms);
+/* The stage behind every screenshot in a project dialog: the page's own gray
+   with a wash of the one accent colour, in either theme. */
+.project-stage {
+  background:
+    radial-gradient(120% 90% at 0% 0%, hsl(var(--primary) / 0.14), transparent 60%),
+    radial-gradient(90% 80% at 100% 100%, hsl(var(--primary) / 0.07), transparent 65%),
+    hsl(var(--muted));
 }
 
-@keyframes enter {
-  from {
+/* A desktop screenshot on that stage: a window with a hairline edge and a
+   soft shadow under it. */
+.project-window {
+  border-radius: 0.55rem;
+  box-shadow:
+    0 0 0 1px hsl(var(--foreground) / 0.1),
+    0 22px 44px -22px hsl(230 30% 6% / 0.5),
+    0 6px 14px -8px hsl(230 30% 6% / 0.28);
+}
+
+/* Project detail dialog: fades up on open and back down on close. Browsers
+   without @starting-style or allow-discrete simply show and hide it. */
+.project-dialog {
+  opacity: 0;
+  transform: translateY(10px) scale(0.985);
+  transition:
+    opacity 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+.project-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+.project-dialog::backdrop {
+  background-color: hsl(230 22% 4% / 0);
+  transition:
+    background-color 0.25s,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+.project-dialog[open]::backdrop {
+  background-color: hsl(230 22% 4% / 0.6);
+}
+
+@starting-style {
+  .project-dialog[open] {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(10px) scale(0.985);
+  }
+
+  .project-dialog[open]::backdrop {
+    background-color: hsl(230 22% 4% / 0);
+  }
+}
+
+/* Hold the page still behind an open dialog. */
+html:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+
+/* On a phone the dialog is a sheet: it rises from the bottom edge. */
+@media (max-width: 639px) {
+  .project-dialog {
+    transform: translateY(2.5rem);
+  }
+
+  @starting-style {
+    .project-dialog[open] {
+      transform: translateY(2.5rem);
+    }
   }
 }
 

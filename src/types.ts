@@ -1,5 +1,7 @@
 export type IconName =
   | "arrow-up-right"
+  | "chevron-right"
+  | "close"
   | "github"
   | "instagram"
   | "linkedin"
@@ -39,12 +41,35 @@ export interface Work {
   tags?: readonly string[];
 }
 
+/** A screenshot in a project's detail dialog. */
+export interface Shot {
+  /** Path under /public. */
+  src: string;
+  /** Intrinsic size, so the dialog holds the space before the image loads. */
+  width: number;
+  height: number;
+  caption: string;
+  /** How it stands on its stage: as a floating window (the default), or as
+   *  phones that bring their own bezels on a transparent ground. */
+  frame?: "window" | "phones";
+}
+
 export interface Project {
   title: string;
+  /** The full account, as the printed CV lists it. */
   description: string;
+  /** One short sentence for the card. Without it the card shows the description. */
+  tagline?: string;
   url: string;
+  /** The cover: the project's share image, in the 1200x630 ratio. */
   thumbnail?: string;
   tags?: readonly string[];
+  /** What it is and where it runs, shown with the title. */
+  kind?: string;
+  /** The longer account. Its presence is what gives the card a detail dialog;
+   *  without it the card links straight to the project. */
+  story?: string;
+  shots?: readonly Shot[];
   /** Left off the printed CV to keep it to two pages. */
   hideInPrint?: boolean;
 }
