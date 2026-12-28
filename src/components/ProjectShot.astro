@@ -16,10 +16,13 @@ const phones = shot.frame === 'phones';
 
      From `sm` up the stage is 16:10 and holds the whole screenshot. A phone is
      too narrow for that: a desktop app squeezed into 350px is a thumbnail. So
-     there the stage is taller, the screenshot keeps a size that can be read,
-     and the stage scrolls sideways to show the rest of it. -->
+     there the stage is taller and the screenshot keeps a size that can be
+     read, which leaves it with two views: its start and its end. A swipe or a
+     tap slides from one to the other (the script is in index.astro). Without
+     JavaScript the stage scrolls sideways instead. -->
 <figure>
   <div
+    data-project-stage
     class="project-stage border-border/80 relative aspect-[16/10] overflow-hidden rounded-xl border max-sm:flex max-sm:aspect-[4/5] max-sm:items-center max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
   >
     <img
@@ -29,11 +32,22 @@ const phones = shot.frame === 'phones';
       height={shot.height}
       loading="lazy"
       decoding="async"
+      draggable="false"
       class:list={[
         'absolute inset-0 m-auto max-sm:static max-sm:mx-[5%] max-sm:h-[88%] max-sm:w-auto max-sm:max-w-none max-sm:shrink-0',
         phones ? 'h-[87%] w-auto' : 'project-window h-auto w-[89%]',
       ]}
     />
+    <!-- Which of the two views is showing. A real button, so the other view
+         can be reached without a swipe. -->
+    <button
+      type="button"
+      aria-label="Show the other side of this screenshot"
+      aria-pressed="false"
+      class="project-stage-views absolute bottom-0 left-1/2 hidden -translate-x-1/2 items-center gap-1.5 px-4 py-2.5"
+    >
+      <i></i><i></i>
+    </button>
   </div>
   <figcaption class="text-muted-foreground mt-2.5 text-sm">{shot.caption}</figcaption>
 </figure>

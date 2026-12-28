@@ -628,6 +628,83 @@ const printContact = [
     });
   }
 
+  // Screenshots on a phone. Each is wider than its stage there and has two
+  // views, start and end. It follows a sideways drag and settles on one of
+  // them; a tap, or the dots, switches. The stage is `touch-action: pan-y`, so
+  // a vertical drag never reaches this code: the browser scrolls the sheet and
+  // cancels the pointer.
+  const narrow = window.matchMedia('(max-width: 639px)');
+  const stages = [...document.querySelectorAll<HTMLElement>('[data-project-stage]')].flatMap((stage) => {
+    const image = stage.querySelector('img');
+    const views = stage.querySelector('button');
+    if (!image) return [];
+
+    // How far the screenshot can slide. Measured from layout, which a
+    // transform does not change; 0 while the dialog is closed.
+    const reach = () => {
+      const margin = Number.parseFloat(getComputedStyle(image).marginLeft) || 0;
+      return Math.max(0, image.offsetWidth + margin * 2 - stage.clientWidth);
+    };
+    const atEnd = () => stage.hasAttribute('data-end');
+    const slide = (px: number) => stage.style.setProperty('--shift', `${px}px`);
+    const settle = (end: boolean) => {
+      slide(end ? -reach() : 0);
+      stage.toggleAttribute('data-end', end);
+      views?.setAttribute('aria-pressed', String(end));
+    };
+
+    let from: { x: number; y: number; shift: number } | null = null;
+    let dragging = false;
+    const release = () => {
+      from = null;
+      stage.removeAttribute('data-dragging');
+    };
+
+    stage.addEventListener('pointerdown', (event) => {
+      dragging = false;
+      if (!narrow.matches || reach() === 0) return;
+      from = { x: event.clientX, y: event.clientY, shift: atEnd() ? -reach() : 0 };
+    });
+    stage.addEventListener('pointermove', (event) => {
+      if (!from) return;
+      const dx = event.clientX - from.x;
+      if (!dragging) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(event.clientY - from.y)) return;
+        dragging = true;
+        stage.setPointerCapture(event.pointerId);
+        stage.setAttribute('data-dragging', '');
+      }
+      slide(Math.min(0, Math.max(-reach(), from.shift + dx)));
+    });
+    stage.addEventListener('pointerup', (event) => {
+      if (!from) return;
+      const dx = event.clientX - from.x;
+      const wasDragging = dragging;
+      release();
+      // A short drag goes back to where it started.
+      if (wasDragging) settle(Math.abs(dx) > 24 ? dx < 0 : atEnd());
+    });
+    stage.addEventListener('pointercancel', () => {
+      if (!from) return;
+      const wasDragging = dragging;
+      release();
+      if (wasDragging) settle(atEnd());
+    });
+    stage.addEventListener('click', () => {
+      // The click that ends a drag is not a tap.
+      if (dragging) dragging = false;
+      else if (narrow.matches && reach() > 0) settle(!atEnd());
+    });
+    // Every dialog opens on the start of its screenshots.
+    stage.closest('dialog')?.addEventListener('close', () => settle(false));
+
+    return [{ settle, atEnd }];
+  });
+  // The end view is a pixel offset, so a rotation or a resize has to redo it.
+  window.addEventListener('resize', () => {
+    for (const stage of stages) stage.settle(narrow.matches && stage.atEnd());
+  });
+
   // Fade sections in as they enter the viewport. The observer reports every
   // target once on start; if it never does (a background tab, a renderer that
   // does not paint), show everything rather than leave sections hidden.

@@ -129,6 +129,46 @@
     0 6px 14px -8px hsl(230 30% 6% / 0.28);
 }
 
+/* On a phone a screenshot is wider than its stage and has two views, its start
+   and its end. With JavaScript the stage does not scroll: the screenshot slides
+   between the two, following a finger and then settling. `pan-y` leaves
+   vertical scrolling of the sheet to the browser, so the sheet cannot be
+   nudged sideways while it is scrolled. */
+@media (max-width: 639px) {
+  .js .project-stage {
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .js .project-stage > img {
+    transform: translateX(var(--shift, 0px));
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .js .project-stage[data-dragging] > img {
+    transition: none;
+  }
+
+  .js .project-stage-views {
+    display: flex;
+  }
+
+  .project-stage-views > i {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: hsl(var(--foreground) / 0.22);
+    transition: background-color 0.2s;
+  }
+
+  .project-stage:not([data-end]) .project-stage-views > i:first-child,
+  .project-stage[data-end] .project-stage-views > i:last-child {
+    background-color: hsl(var(--foreground) / 0.7);
+  }
+}
+
 /* Project detail dialog: fades up on open and back down on close. Browsers
    without @starting-style or allow-discrete simply show and hide it. */
 .project-dialog {
