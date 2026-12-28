@@ -110,6 +110,25 @@
   transform: none;
 }
 
+/* The stage behind every screenshot in a project dialog: the page's own gray
+   with a wash of the one accent colour, in either theme. */
+.project-stage {
+  background:
+    radial-gradient(120% 90% at 0% 0%, hsl(var(--primary) / 0.14), transparent 60%),
+    radial-gradient(90% 80% at 100% 100%, hsl(var(--primary) / 0.07), transparent 65%),
+    hsl(var(--muted));
+}
+
+/* A desktop screenshot on that stage: a window with a hairline edge and a
+   soft shadow under it. */
+.project-window {
+  border-radius: 0.55rem;
+  box-shadow:
+    0 0 0 1px hsl(var(--foreground) / 0.1),
+    0 22px 44px -22px hsl(230 30% 6% / 0.5),
+    0 6px 14px -8px hsl(230 30% 6% / 0.28);
+}
+
 /* Project detail dialog: fades up on open and back down on close. Browsers
    without @starting-style or allow-discrete simply show and hide it. */
 .project-dialog {
@@ -153,6 +172,19 @@
 /* Hold the page still behind an open dialog. */
 html:has(.project-dialog[open]) {
   overflow: hidden;
+}
+
+/* On a phone the dialog is a sheet: it rises from the bottom edge. */
+@media (max-width: 639px) {
+  .project-dialog {
+    transform: translateY(2.5rem);
+  }
+
+  @starting-style {
+    .project-dialog[open] {
+      transform: translateY(2.5rem);
+    }
+  }
 }
 
 /* Theme switch crossfade (View Transitions, where supported). */

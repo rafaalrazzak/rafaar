@@ -49,6 +49,9 @@ export interface Shot {
   width: number;
   height: number;
   caption: string;
+  /** How it stands on its stage: as a floating window (the default), or as
+   *  phones that bring their own bezels on a transparent ground. */
+  frame?: "window" | "phones";
 }
 
 export interface Project {

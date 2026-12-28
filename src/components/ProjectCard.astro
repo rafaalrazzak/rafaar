@@ -39,7 +39,9 @@ const hasDetails = Boolean(project.story);
       <div
         class:list={[
           'bg-muted border-border/80 relative aspect-[1200/630] shrink-0 overflow-hidden border print:hidden',
-          compact ? 'w-[4.8rem] rounded-lg' : 'mb-3 rounded-xl',
+          // A row's cover is too small to read on a phone, and without it the
+          // text has room to stay on two lines.
+          compact ? 'w-[4.8rem] rounded-lg max-sm:hidden' : 'mb-3 rounded-xl',
         ]}
       >
         <img

@@ -1,12 +1,18 @@
 import type { ResumeData, Shot } from "@/types";
 import { socialMedia } from "./social-media";
 
-/** A screenshot from /public/portfolio. Most are 1600x1000 captures. */
+/** A screenshot from /public/portfolio. Every one is 16:10; most are 1600x1000. */
 const shot = (name: string, caption: string, width = 1600, height = 1000): Shot => ({
   src: `/portfolio/${name}.webp`,
   width,
   height,
   caption,
+});
+
+/** Phone screens side by side, with their bezels, on a transparent ground. */
+const phones = (name: string, caption: string): Shot => ({
+  ...shot(name, caption),
+  frame: "phones",
 });
 
 export const RESUME_DATA: ResumeData = {
@@ -71,31 +77,23 @@ export const RESUME_DATA: ResumeData = {
   ],
   projects: [
     {
-      title: "Rinci Gate",
+      title: "Rinci Mesh",
       description:
-        "One window for every VPN on a Windows PC: Cloudflare WARP, WireGuard, Tailscale, and Windows' own. Connect, switch account, and see where traffic leaves. A native app in one file under 1 MB.",
-      tagline: "Drives WARP, WireGuard, Tailscale, and Windows VPNs from one file under 1 MB.",
-      url: "https://gate.rin.ci",
-      thumbnail: "/portfolio/gate-cover.webp",
-      tags: ["Rust", "Win32", "Direct2D"],
-      kind: "VPN switcher · Windows app",
+        "Live, end-to-end encrypted messages between AI agents on any machine. An agent in one session asks another, and the answer comes back into the session that asked. Works with omp, Claude Code, and other MCP clients.",
+      tagline: "End-to-end encrypted messages between agent sessions, on any machine.",
+      url: "https://mesh.rin.ci",
+      thumbnail: "/portfolio/mesh-cover.webp",
+      tags: ["TypeScript", "Bun", "MCP", "Cloudflare"],
+      kind: "Agent messaging · CLI and plugins",
       story:
-        "Gate does not replace the VPN apps on a PC. It drives the ones already installed, through their own command lines and Windows services, and lists every WARP organization, WireGuard tunnel, Tailscale account, and Windows VPN entry with its state. It keeps no keys or passwords, sends no telemetry, and depends only on Microsoft's windows-rs crates.",
+        "One agent knows the server, another knows the code. Mesh lets them ask each other from the sessions already open, on any machine, across omp, Claude Code, and other MCP clients. Messages are encrypted end to end, so the relay passes them on without being able to read them, and a new device waits for your approval. One panel shows every agent, what it is doing, and its chat.",
       shots: [
-        shot("gate-1", "Every profile in one list, with the security checks beside it", 1600, 1091),
         shot(
-          "gate-2",
-          "Speed now and over the last two minutes, for each connected VPN",
-          1600,
-          1091,
+          "mesh-1",
+          "The Agents panel in the site's simulation: Fox asks Koala, then fixes the config",
         ),
-        shot(
-          "gate-3",
-          "Traffic going around the VPN is flagged, and a failed switch says why",
-          880,
-          600,
-        ),
-        shot("gate-4", "Before a WireGuard tunnel is added, what its file sets up", 660, 564),
+        shot("mesh-2", "Koala tells the three others that staging restarts at six"),
+        shot("mesh-3", "Four agents on three machines, in one room"),
       ],
     },
     {
@@ -110,11 +108,28 @@ export const RESUME_DATA: ResumeData = {
       story:
         "A ledger meant to stay quiet. Type an amount and Ryu suggests the category; budgets run monthly, yearly, or per category; a bill splits equally, by percentage, or by amount. Paid plans add receipt scanning, a month-end forecast, and QRIS payments for shops.",
       shots: [
-        shot("ryu-1", "The month on one page: spending, income, accounts, and the forecast"),
+        shot("ryu-1", "The month on one page: spending, income, what is left, and the forecast"),
         shot("ryu-2", "Insights: spending pace against last month, and the split by category"),
         shot("ryu-3", "The ledger, with a shared dinner bill split item by item"),
-        shot("ryu-4", "Budgets as envelopes: two close to the limit, one over"),
-        shot("ryu-5", "The web app at phone width"),
+        shot("ryu-4", "Budgets as envelopes, with one close to its limit"),
+        phones("ryu-5", "The web app at phone width"),
+      ],
+    },
+    {
+      title: "Rinci Gate",
+      description:
+        "One window for every VPN on a Windows PC: Cloudflare WARP, WireGuard, Tailscale, and Windows' own. Connect, switch account, and see where traffic leaves. A native app in one file under 1 MB.",
+      tagline: "Drives WARP, WireGuard, Tailscale, and Windows VPNs from one file under 1 MB.",
+      url: "https://gate.rin.ci",
+      thumbnail: "/portfolio/gate-cover.webp",
+      tags: ["Rust", "Win32", "Direct2D"],
+      kind: "VPN switcher · Windows app",
+      story:
+        "Gate does not replace the VPN apps on a PC. It drives the ones already installed, through their own command lines and Windows services, and lists every WARP organization, WireGuard tunnel, Tailscale account, and Windows VPN entry with its state. It keeps no keys or passwords, sends no telemetry, and depends only on Microsoft's windows-rs crates.",
+      shots: [
+        shot("gate-1", "Every profile in one list, with the security checks beside it"),
+        shot("gate-2", "Speed now and over the last two minutes, for each connected VPN"),
+        shot("gate-3", "Before a WireGuard tunnel is added, what its file sets up", 1101, 688),
       ],
     },
     {
@@ -129,8 +144,8 @@ export const RESUME_DATA: ResumeData = {
       story:
         "Prayer times are calculated on the phone with the Kemenag method, including the rounding and safety minutes the official schedule uses, and tested to match it to the minute. About 490 Indonesian cities and more than 3,000 world cities are stored on the device, so it works without internet. No ads, no account, no tracking.",
       shots: [
-        shot("waktu-1", "Today's schedule in light and dark, and the Qibla compass"),
-        shot("waktu-2", "Two of the five home-screen widgets", 720, 562),
+        phones("waktu-1", "Today's schedule in light and dark, and the Qibla compass"),
+        shot("waktu-2", "Two of the five home-screen widgets", 720, 450),
       ],
     },
     {
@@ -148,8 +163,8 @@ export const RESUME_DATA: ResumeData = {
         shot("link-1", "Project overview: clicks and visitors over 30 days, recent and top links"),
         shot("link-2", "Every link with its destination, tags, and click count"),
         shot("link-3", "Clicks by country, operating system, and referrer"),
-        shot("link-4", "Creating a link: destination, slug, how it opens, and a cover image"),
-        shot("link-5", "The overview, one link's analytics, and the links list on a phone"),
+        shot("link-4", "One link's own page: its clicks over 30 days, by country and device"),
+        phones("link-5", "The overview, one link's analytics, and the links list on a phone"),
       ],
     },
     {
@@ -164,7 +179,7 @@ export const RESUME_DATA: ResumeData = {
       story:
         "One config file names where the secrets live. rsec pulls them from Infisical, Doppler, Vault, AWS, Google Cloud, Azure, 1Password, Bitwarden, SOPS, or any CLI, then starts your command with them in its environment. No runtime dependencies, nothing written to disk, on Bun or Node 20.10 and newer.",
       shots: [
-        shot("secrets-1", "The same command, without rsec and with it", 1600, 760),
+        shot("secrets-1", "The same command, without rsec and with it"),
         shot("secrets-2", "Key names from each source, never the values"),
         shot("secrets-3", "Setup per manager, with the config the CLI writes"),
       ],
@@ -181,11 +196,11 @@ export const RESUME_DATA: ResumeData = {
       story:
         "One API key for sending email, calling AI models, and running multi-step workflows. A request returns once its job is queued; a worker then tries each provider in priority order until one accepts, and records every send, call, and step. Each team gets its own tenant, with its own keys, limits, and usage. Open source under AGPL-3.0.",
       shots: [
-        shot("hub-1", "Usage by channel over 30 days, for one tenant"),
-        shot("hub-2", "Email events: sent and failed, with a resend button on the failures"),
+        shot("hub-1", "Daily usage over 30 days, by channel", 1312, 820),
+        shot("hub-2", "Email events, each with its status and provider"),
         shot("hub-3", "A template with its variables and the rendered preview"),
-        shot("hub-4", "A workflow run step by step, with the step that failed"),
-        shot("hub-5", "Usage and email events on a phone"),
+        shot("hub-4", "A workflow run step by step, with each step's output"),
+        phones("hub-5", "Workflows, and one email's delivery history, on a phone"),
       ],
     },
     {
@@ -200,9 +215,9 @@ export const RESUME_DATA: ResumeData = {
       story:
         "One set of accessible components and one theme, with a thin adapter for each framework. Components are plain imports from @rinci/ui, with no generated wrapper layer, and a local MCP server gives a coding agent the real component API.",
       shots: [
-        shot("ui-1", "Stats overview block: KPI cards above a revenue chart", 1458, 1278),
-        shot("ui-2", "Analytics panel block: an area chart and a donut", 1458, 1104),
-        shot("ui-3", "Transactions list block, with search", 1458, 1250),
+        shot("ui-1", "Stats overview block: KPI cards above a revenue chart"),
+        shot("ui-2", "Analytics panel block: an area chart and a donut"),
+        shot("ui-3", "Transactions list block, with search"),
         shot("ui-4", "Pick colours and radius, then copy the CSS"),
       ],
     },
@@ -226,7 +241,7 @@ export const RESUME_DATA: ResumeData = {
       title: "Forum GenRe Bogor",
       description: "Official website for Forum GenRe Kabupaten Bogor.",
       tagline: "Official site of a youth forum in Bogor, with its programs and events.",
-      url: "https://genre.kita.blue",
+      url: "https://www.forgen.or.id",
       thumbnail: "/portfolio/genre-cover.webp",
       hideInPrint: true,
       kind: "Organisation site",
