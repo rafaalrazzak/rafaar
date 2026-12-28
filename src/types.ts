@@ -58,7 +58,7 @@ export interface Project {
   /** One short sentence for the card. Without it the card shows the description. */
   tagline?: string;
   url: string;
-  /** The cover: a 1200x630 share image for a card, a 16:10 screenshot for a row. */
+  /** The cover: the project's share image, in the 1200x630 ratio. */
   thumbnail?: string;
   tags?: readonly string[];
   /** What it is and where it runs, shown with the title. */

@@ -258,7 +258,7 @@ export const RESUME_DATA: ResumeData = {
       description: "Dashboard for the student representative council of SMK Al-Asiyah.",
       tagline: "Dashboard for a school's student representative council.",
       url: "https://mpk.kita.blue",
-      thumbnail: "https://mpk.kita.blue/assets/thumbnail-mpkj.png",
+      thumbnail: "/portfolio/mpk-cover.webp",
       hideInPrint: true,
       kind: "School dashboard",
     },
