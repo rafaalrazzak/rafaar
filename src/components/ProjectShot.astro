@@ -9,12 +9,19 @@ const { shot } = Astro.props;
 const phones = shot.frame === 'phones';
 ---
 
-<!-- One screenshot on its stage, with its caption. Every stage is 16:10 and
-     has the same backdrop, so a dialog reads as one set whatever the apps look
-     like: a desktop screenshot floats on it as a window, and phones, which
-     come with their bezels on a transparent ground, stand on it directly. -->
+<!-- One screenshot on its stage, with its caption. Every stage has the same
+     backdrop, so a dialog reads as one set whatever the apps look like: a
+     desktop screenshot floats on it as a window, and phones, which come with
+     their bezels on a transparent ground, stand on it directly.
+
+     From `sm` up the stage is 16:10 and holds the whole screenshot. A phone is
+     too narrow for that: a desktop app squeezed into 350px is a thumbnail. So
+     there the stage is taller, the screenshot keeps a size that can be read,
+     and the stage scrolls sideways to show the rest of it. -->
 <figure>
-  <div class="project-stage border-border/80 relative aspect-[16/10] overflow-hidden rounded-xl border">
+  <div
+    class="project-stage border-border/80 relative aspect-[16/10] overflow-hidden rounded-xl border max-sm:flex max-sm:aspect-[4/5] max-sm:items-center max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
+  >
     <img
       src={shot.src}
       alt=""
@@ -23,8 +30,8 @@ const phones = shot.frame === 'phones';
       loading="lazy"
       decoding="async"
       class:list={[
-        'absolute inset-0 m-auto',
-        phones ? 'size-full object-contain' : 'project-window h-auto w-[89%]',
+        'absolute inset-0 m-auto max-sm:static max-sm:mx-[5%] max-sm:h-[88%] max-sm:w-auto max-sm:max-w-none max-sm:shrink-0',
+        phones ? 'h-[87%] w-auto' : 'project-window h-auto w-[89%]',
       ]}
     />
   </div>
