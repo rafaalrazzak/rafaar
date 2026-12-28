@@ -82,8 +82,19 @@ export const RESUME_DATA: ResumeData = {
         "Gate does not replace the VPN apps on a PC. It drives the ones already installed, through their own command lines and Windows services, and lists every WARP organization, WireGuard tunnel, Tailscale account, and Windows VPN entry with its state. It keeps no keys or passwords, sends no telemetry, and depends only on Microsoft's windows-rs crates.",
       shots: [
         shot("gate-1", "Every profile in one list, with the security checks beside it", 1600, 1091),
-        shot("gate-2", "What it does to each VPN, and when it needs an administrator"),
-        shot("gate-3", "What the app is trusted with"),
+        shot(
+          "gate-2",
+          "Speed now and over the last two minutes, for each connected VPN",
+          1600,
+          1091,
+        ),
+        shot(
+          "gate-3",
+          "Traffic going around the VPN is flagged, and a failed switch says why",
+          880,
+          600,
+        ),
+        shot("gate-4", "Before a WireGuard tunnel is added, what its file sets up", 660, 564),
       ],
     },
     {
@@ -97,9 +108,11 @@ export const RESUME_DATA: ResumeData = {
       story:
         "A ledger meant to stay quiet. Type an amount and Ryu suggests the category; budgets run monthly, yearly, or per category; a bill splits equally, by percentage, or by amount. Paid plans add receipt scanning, a month-end forecast, and QRIS payments for shops.",
       shots: [
-        shot("ryu-1", "The month at a glance: spent, budget left, and where it will land"),
-        shot("ryu-2", "Six features, three of them on paid plans"),
-        shot("ryu-3", "The same pages on a phone"),
+        shot("ryu-1", "The month on one page: spending, income, accounts, and the forecast"),
+        shot("ryu-2", "Insights: spending pace against last month, and the split by category"),
+        shot("ryu-3", "The ledger, with a shared dinner bill split item by item"),
+        shot("ryu-4", "Budgets as envelopes: two close to the limit, one over"),
+        shot("ryu-5", "The web app at phone width"),
       ],
     },
     {
@@ -126,8 +139,14 @@ export const RESUME_DATA: ResumeData = {
       tags: ["Astro", "React"],
       kind: "Link shortener · Web app",
       story:
-        "Short links a team can own: custom domains, QR codes, tags, and click analytics, hosted at link.rin.ci. Sign in with Google, or with an email and password.",
-      shots: [shot("link-1", "The landing page")],
+        "Short links a team can own: custom domains, QR codes, tags, and click analytics by country, device, and referrer. A link can open straight away, or first show the visitor where it leads and ask them to confirm.",
+      shots: [
+        shot("link-1", "Project overview: clicks and visitors over 30 days, recent and top links"),
+        shot("link-2", "Every link with its destination, tags, and click count"),
+        shot("link-3", "Clicks by country, operating system, and referrer"),
+        shot("link-4", "Creating a link: destination, slug, how it opens, and a cover image"),
+        shot("link-5", "The overview, one link's analytics, and the links list on a phone"),
+      ],
     },
     {
       title: "Rinci Secrets",
@@ -140,9 +159,9 @@ export const RESUME_DATA: ResumeData = {
       story:
         "One config file names where the secrets live. rsec pulls them from Infisical, Doppler, Vault, AWS, Google Cloud, Azure, 1Password, Bitwarden, SOPS, or any CLI, then starts your command with them in its environment. No runtime dependencies, nothing written to disk, on Bun or Node 20.10 and newer.",
       shots: [
-        shot("secrets-1", "One command in front of every secrets manager"),
-        shot("secrets-2", "Setup per manager, with the config the CLI writes"),
-        shot("secrets-3", "What each provider reads and how it signs in"),
+        shot("secrets-1", "The same command, without rsec and with it", 1600, 760),
+        shot("secrets-2", "Key names from each source, never the values"),
+        shot("secrets-3", "Setup per manager, with the config the CLI writes"),
       ],
     },
     {
@@ -156,9 +175,11 @@ export const RESUME_DATA: ResumeData = {
       story:
         "One API key for sending email, calling AI models, and running multi-step workflows. A request returns once its job is queued; a worker then tries each provider in priority order until one accepts, and records every send, call, and step. Each team gets its own tenant, with its own keys, limits, and usage. Open source under AGPL-3.0.",
       shots: [
-        shot("hub-1", "One key for email, AI, and workflows"),
-        shot("hub-2", "Queued, routed, recorded"),
-        shot("hub-3", "Tenants, failover, usage, and a private network"),
+        shot("hub-1", "Usage by channel over 30 days, for one tenant"),
+        shot("hub-2", "Email events: sent and failed, with a resend button on the failures"),
+        shot("hub-3", "A template with its variables and the rendered preview"),
+        shot("hub-4", "A workflow run step by step, with the step that failed"),
+        shot("hub-5", "Usage and email events on a phone"),
       ],
     },
     {
@@ -172,9 +193,10 @@ export const RESUME_DATA: ResumeData = {
       story:
         "One set of accessible components and one theme, with a thin adapter for each framework. Components are plain imports from @rinci/ui, with no generated wrapper layer, and a local MCP server gives a coding agent the real component API.",
       shots: [
-        shot("ui-1", "One component system for four frameworks"),
-        shot("ui-2", "Pick colours and radius, then copy the CSS"),
-        shot("ui-3", "Blocks: one file each, copy it and replace the data"),
+        shot("ui-1", "Stats overview block: KPI cards above a revenue chart", 1458, 1278),
+        shot("ui-2", "Analytics panel block: an area chart and a donut", 1458, 1104),
+        shot("ui-3", "Transactions list block, with search", 1458, 1250),
+        shot("ui-4", "Pick colours and radius, then copy the CSS"),
       ],
     },
     {
